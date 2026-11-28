@@ -22,48 +22,48 @@
         >
           {{ locale.t.nav[item.key] }}
         </router-link>
-        <router-link
-          to="/contact"
-          class="ml-4 px-6 py-2 bg-deep-forest text-cream font-label text-[10px] tracking-[0.2em] uppercase hover:bg-opacity-90 transition-all active:scale-95"
-        >
-          {{ locale.t.nav.enquire }}
-        </router-link>
+        <Button as-child variant="brand" size="sm" class="ml-4">
+          <router-link to="/contact">{{ locale.t.nav.enquire }}</router-link>
+        </Button>
         <LanguageToggle />
       </div>
 
-      <button
-        @click="mobileMenuOpen = !mobileMenuOpen"
-        :aria-expanded="mobileMenuOpen"
-        class="md:hidden text-deep-forest p-2"
-        :aria-label="locale.t.nav.toggleMenu || 'Toggle menu'"
-      >
-        <svg v-if="!mobileMenuOpen" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
-        </svg>
-        <svg v-else class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
-        </svg>
-      </button>
+      <Sheet v-model:open="mobileMenuOpen">
+        <SheetTrigger as-child>
+          <button
+            :aria-expanded="mobileMenuOpen"
+            aria-haspopup="dialog"
+            class="md:hidden text-deep-forest p-2"
+            :aria-label="locale.t.nav.toggleMenu || 'Toggle menu'"
+          >
+            <svg v-if="!mobileMenuOpen" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+            <svg v-else class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </SheetTrigger>
+
+        <SheetContent side="top" class="bg-cream border-warm-stone/20 px-margin-x-mobile py-6">
+          <SheetHeader class="sr-only">
+            <SheetTitle>{{ locale.t.nav.toggleMenu || 'Menu' }}</SheetTitle>
+          </SheetHeader>
+          <div class="flex flex-col gap-4">
+            <SheetClose as-child v-for="item in navItems" :key="item.path">
+              <router-link
+                :to="item.path"
+                class="text-label font-label text-on-surface-variant hover:text-deep-forest transition-colors uppercase tracking-widest py-2"
+                :class="{ 'text-deep-forest': isActive(item.path) }"
+              >
+                {{ locale.t.nav[item.key] }}
+              </router-link>
+            </SheetClose>
+            <LanguageToggle />
+          </div>
+        </SheetContent>
+      </Sheet>
     </nav>
-
-    <div
-      v-if="mobileMenuOpen"
-      class="md:hidden bg-cream border-t border-warm-stone/20 px-margin-x-mobile py-6"
-    >
-      <div class="flex flex-col gap-4">
-        <router-link
-          v-for="item in navItems"
-          :key="item.path"
-          :to="item.path"
-          @click="mobileMenuOpen = false"
-          class="text-label font-label text-on-surface-variant hover:text-deep-forest transition-colors uppercase tracking-widest py-2"
-          :class="{ 'text-deep-forest': isActive(item.path) }"
-        >
-          {{ locale.t.nav[item.key] }}
-        </router-link>
-        <LanguageToggle />
-      </div>
-    </div>
   </header>
 </template>
 
@@ -72,6 +72,8 @@ import { ref } from 'vue'
 import { useRoute } from 'vue-router'
 import { useLocaleStore } from '../stores/locale'
 import LanguageToggle from './LanguageToggle.vue'
+import { Sheet, SheetTrigger, SheetContent, SheetHeader, SheetTitle, SheetClose } from '@/components/ui/sheet/index.js'
+import Button from '@/components/ui/button/Button.vue'
 
 const route = useRoute()
 const locale = useLocaleStore()
