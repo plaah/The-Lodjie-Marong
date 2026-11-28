@@ -9,7 +9,7 @@
         v-model="form.name"
         type="text"
         required
-        :class="['w-full px-4 py-3 border bg-cream font-body', errors.name ? 'border-red-500' : 'border-warm-stone/30 focus:border-deep-forest']"
+        :class="['w-full px-4 py-3 border bg-sage-wash text-deep-forest font-body outline-none transition-all', errors.name ? 'border-red-500 shadow-[0_0_0_2px_rgba(239,68,68,0.2)]' : 'border-warm-stone/20 focus:border-deep-forest focus:shadow-[0_0_0_2px_rgba(42,59,44,0.1)]']"
         @blur="validateField('name')"
       />
       <p v-if="errors.name" class="mt-1 text-sm text-red-500">{{ errors.name }}</p>
@@ -24,7 +24,7 @@
         v-model="form.email"
         type="email"
         required
-        :class="['w-full px-4 py-3 border bg-cream font-body', errors.email ? 'border-red-500' : 'border-warm-stone/30 focus:border-deep-forest']"
+        :class="['w-full px-4 py-3 border bg-sage-wash text-deep-forest font-body outline-none transition-all', errors.email ? 'border-red-500 shadow-[0_0_0_2px_rgba(239,68,68,0.2)]' : 'border-warm-stone/20 focus:border-deep-forest focus:shadow-[0_0_0_2px_rgba(42,59,44,0.1)]']"
         @blur="validateField('email')"
       />
       <p v-if="errors.email" class="mt-1 text-sm text-red-500">{{ errors.email }}</p>
@@ -39,7 +39,7 @@
         v-model="form.phone"
         type="tel"
         required
-        :class="['w-full px-4 py-3 border bg-cream font-body', errors.phone ? 'border-red-500' : 'border-warm-stone/30 focus:border-deep-forest']"
+        :class="['w-full px-4 py-3 border bg-sage-wash text-deep-forest font-body outline-none transition-all', errors.phone ? 'border-red-500 shadow-[0_0_0_2px_rgba(239,68,68,0.2)]' : 'border-warm-stone/20 focus:border-deep-forest focus:shadow-[0_0_0_2px_rgba(42,59,44,0.1)]']"
         @blur="validateField('phone')"
       />
       <p v-if="errors.phone" class="mt-1 text-sm text-red-500">{{ errors.phone }}</p>
@@ -53,7 +53,7 @@
         :id="dateId"
         v-model="form.date"
         type="date"
-        class="w-full px-4 py-3 border border-warm-stone/30 bg-cream font-body focus:border-deep-forest"
+        class="w-full px-4 py-3 border border-warm-stone/20 bg-sage-wash text-deep-forest font-body outline-none transition-all focus:border-deep-forest focus:shadow-[0_0_0_2px_rgba(42,59,44,0.1)]"
       />
     </div>
 
@@ -65,11 +65,11 @@
         :id="messageId"
         v-model="form.message"
         rows="5"
-        class="w-full px-4 py-3 border border-warm-stone/30 bg-cream font-body focus:border-deep-forest resize-vertical"
+        class="w-full px-4 py-3 border border-warm-stone/20 bg-sage-wash text-deep-forest font-body outline-none transition-all focus:border-deep-forest focus:shadow-[0_0_0_2px_rgba(42,59,44,0.1)] resize-vertical"
       ></textarea>
     </div>
 
-    <div v-if="submitStatus" :class="['p-4 text-center font-body', submitStatus === 'success' ? 'bg-green-100 text-green-800' : 'bg-red-100 text-red-800']">
+    <div v-if="submitStatus" :class="['p-4 text-center font-body', submitStatus === 'success' ? 'bg-sage-wash text-deep-forest border border-deep-forest/30' : 'bg-red-50 text-red-800 border border-red-200']">
       {{ submitStatus === 'success' ? locale.t.contact.form.success : locale.t.contact.form.error }}
     </div>
 

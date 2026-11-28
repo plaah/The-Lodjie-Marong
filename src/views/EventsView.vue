@@ -1,8 +1,22 @@
 <template>
   <main class="pt-20">
-    <section class="py-section bg-deep-forest text-cream px-margin-x-mobile md:px-margin-x max-w-container mx-auto text-center">
-      <span class="font-label text-label text-on-primary-container mb-4 block uppercase">{{ locale.t.events.subtitle }}</span>
-      <h2 class="font-headline text-headline mb-16">{{ locale.t.events.title }}</h2>
+    <section class="py-section bg-sage-wash px-margin-x-mobile md:px-margin-x max-w-container mx-auto text-center border-b border-warm-stone/10">
+      <span 
+        v-motion
+        :initial="{ opacity: 0, y: 20 }"
+        :visibleOnce="{ opacity: 1, y: 0, transition: { duration: 600 } }"
+        class="font-label text-label text-deep-forest/70 mb-4 block uppercase tracking-widest"
+      >
+        {{ locale.t.events.subtitle }}
+      </span>
+      <h2 
+        v-motion
+        :initial="{ opacity: 0, y: 30 }"
+        :visibleOnce="{ opacity: 1, y: 0, transition: { duration: 800, delay: 100 } }"
+        class="font-headline text-headline text-deep-forest mb-16 italic"
+      >
+        {{ locale.t.events.title }}
+      </h2>
       <div class="grid md:grid-cols-3 gap-12 text-left">
         <PackageCard
           :name="locale.t.events.packages.intimate.name"
@@ -29,7 +43,12 @@
     </section>
 
     <section class="py-section px-margin-x-mobile md:px-margin-x max-w-container mx-auto">
-      <div class="text-center mb-16 reveal">
+      <div 
+        v-motion
+        :initial="{ opacity: 0, y: 30 }"
+        :visibleOnce="{ opacity: 1, y: 0, transition: { duration: 600 } }"
+        class="text-center mb-16"
+      >
         <h2 class="font-headline text-headline text-deep-forest mb-4">{{ locale.t.events.galleryTitle }}</h2>
         <p class="text-body-lg text-on-surface-variant max-w-2xl mx-auto font-light">{{ locale.t.events.gallerySubtitle }}</p>
       </div>
@@ -37,23 +56,37 @@
         <div
           v-for="i in 6"
           :key="i"
-          class="aspect-[4/3] bg-sage-wash overflow-hidden reveal"
-          :style="{ transitionDelay: `${(i % 3 + 1) * 0.1}s` }"
+          v-motion
+          :initial="{ opacity: 0, scale: 0.9, y: 40 }"
+          :visibleOnce="{ opacity: 1, scale: 1, y: 0, transition: { duration: 600, delay: (i % 3) * 150 } }"
+          class="aspect-[4/3] bg-cream p-2 border border-warm-stone/20 shadow-md group relative overflow-hidden"
         >
-          <img
-            :src="`/images/wa-${((i - 1) % 6) + 1}.jpeg`"
-            :alt="`Event photo ${i}`"
-            class="w-full h-full object-cover hover:scale-105 transition-transform duration-500"
-            loading="lazy"
-          />
+          <div class="w-full h-full overflow-hidden relative">
+            <img
+              :src="`/images/wa-${((i - 1) % 6) + 1}.jpeg`"
+              :alt="`Event photo ${i}`"
+              class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+              loading="lazy"
+            />
+            <div class="absolute inset-0 bg-deep-forest/0 group-hover:bg-deep-forest/20 transition-colors duration-500 flex items-center justify-center">
+              <div class="opacity-0 group-hover:opacity-100 scale-95 group-hover:scale-100 transition-all duration-500 ease-out p-4 bg-cream/95 backdrop-blur-sm shadow-xl">
+                 <p class="font-label text-label text-deep-forest uppercase tracking-widest">Lodjie Moment</p>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </section>
 
-    <section class="py-section bg-sage-wash text-center px-margin-x-mobile md:px-margin-x max-w-container mx-auto reveal">
+    <section 
+      v-motion
+      :initial="{ opacity: 0, scale: 0.95 }"
+      :visibleOnce="{ opacity: 1, scale: 1, transition: { duration: 600 } }"
+      class="py-section bg-deep-forest text-center px-margin-x-mobile md:px-margin-x max-w-container mx-auto my-16 shadow-2xl"
+    >
       <router-link
         to="/contact"
-        class="inline-block px-12 py-5 bg-deep-forest text-cream font-label text-label tracking-[0.2em] uppercase hover:bg-opacity-90 transition-all active:scale-95"
+        class="inline-block px-12 py-5 bg-cream text-deep-forest font-label text-label tracking-[0.2em] uppercase hover:bg-sage-wash transition-all active:scale-95"
       >
         {{ locale.t.events.cta }}
       </router-link>
@@ -63,9 +96,7 @@
 
 <script setup>
 import { useLocaleStore } from '../stores/locale'
-import { useScrollReveal } from '../composables/useScrollReveal'
 import PackageCard from '../components/PackageCard.vue'
 
 const locale = useLocaleStore()
-useScrollReveal()
 </script>
