@@ -48,6 +48,7 @@
         <SheetContent side="top" class="bg-cream border-warm-stone/20 px-margin-x-mobile py-6">
           <SheetHeader class="sr-only">
             <SheetTitle>{{ locale.t.nav.toggleMenu || 'Menu' }}</SheetTitle>
+            <SheetDescription class="sr-only">{{ locale.t.nav.toggleMenu }}</SheetDescription>
           </SheetHeader>
           <div class="flex flex-col gap-4">
             <SheetClose as-child v-for="item in navItems" :key="item.path">
@@ -72,7 +73,7 @@ import { ref } from 'vue'
 import { useRoute } from 'vue-router'
 import { useLocaleStore } from '../stores/locale'
 import LanguageToggle from './LanguageToggle.vue'
-import { Sheet, SheetTrigger, SheetContent, SheetHeader, SheetTitle, SheetClose } from '@/components/ui/sheet/index.js'
+import { Sheet, SheetTrigger, SheetContent, SheetHeader, SheetTitle, SheetDescription, SheetClose } from '@/components/ui/sheet/index.js'
 import Button from '@/components/ui/button/Button.vue'
 
 const route = useRoute()
