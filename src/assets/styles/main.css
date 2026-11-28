@@ -2,6 +2,36 @@
 @tailwind components;
 @tailwind utilities;
 
+@layer base {
+  :root {
+    /* Lodjie brand palette as HSL triplets, consumed by shadcn-vue tokens */
+    --background: 40 33% 98%;          /* #FDFBF7 cream */
+    --foreground: 100 3% 10%;          /* #1b1c1a on-surface */
+    --card: 40 33% 98%;
+    --card-foreground: 100 3% 10%;
+    --popover: 40 33% 98%;
+    --popover-foreground: 100 3% 10%;
+    --primary: 132 18% 20%;            /* #2A3B2C deep-forest */
+    --primary-foreground: 40 33% 98%;
+    --secondary: 74 27% 90%;           /* #E9EDDE sage-wash */
+    --secondary-foreground: 132 18% 20%;
+    --muted: 74 27% 90%;
+    --muted-foreground: 110 5% 27%;    /* #434842 on-surface-variant */
+    --accent: 74 27% 90%;
+    --accent-foreground: 132 18% 20%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 30 41% 40%;              /* #90673C warm-stone */
+    --input: 30 41% 40%;
+    --ring: 132 18% 20%;
+    --radius: 0px;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
 html {
   scroll-behavior: smooth;
   scroll-snap-type: y mandatory;
