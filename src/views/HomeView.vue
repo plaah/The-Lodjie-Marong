@@ -23,17 +23,15 @@
       <p class="text-body-lg text-on-surface-variant max-w-2xl mx-auto mb-10 font-light">
         {{ locale.t.home.valueDescription }}
       </p>
-      <router-link
-        to="/about"
-        class="inline-block px-10 py-4 border-2 border-deep-forest text-deep-forest font-label text-label tracking-[0.2em] uppercase hover:bg-deep-forest hover:text-cream transition-all"
-      >
-        {{ locale.t.home.valueCta }}
-      </router-link>
+      <Button as-child variant="outline">
+        <router-link to="/about">{{ locale.t.home.valueCta }}</router-link>
+      </Button>
     </section>
   </main>
 </template>
 
 <script setup>
+import Button from '@/components/ui/button/Button.vue'
 import { computed } from 'vue'
 import { useLocaleStore } from '../stores/locale'
 import HeroSection from '../components/HeroSection.vue'

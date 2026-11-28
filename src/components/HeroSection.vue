@@ -32,18 +32,17 @@
         :enter="{ opacity: 1, y: 0, transition: { duration: 1000, delay: 700 } }"
         class="mt-12"
       >
-        <router-link
-          :to="ctaLink"
-          class="px-10 py-4 border border-sage-wash text-sage-wash font-label text-label tracking-[0.2em] uppercase hover:bg-sage-wash hover:text-deep-forest transition-all"
-        >
-          {{ ctaText }}
-        </router-link>
+        <Button as-child variant="hero">
+          <router-link :to="ctaLink">{{ ctaText }}</router-link>
+        </Button>
       </div>
     </div>
   </section>
 </template>
 
 <script setup>
+import Button from '@/components/ui/button/Button.vue'
+
 defineProps({
   imageSrc: { type: String, default: '/images/hero.jpeg' },
   altText: { type: String, default: 'The Lodjie Marong venue' },

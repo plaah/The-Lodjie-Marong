@@ -84,17 +84,15 @@
       :visibleOnce="{ opacity: 1, scale: 1, transition: { duration: 600 } }"
       class="py-section bg-deep-forest text-center px-margin-x-mobile md:px-margin-x max-w-container mx-auto my-16 shadow-2xl"
     >
-      <router-link
-        to="/contact"
-        class="inline-block px-12 py-5 bg-cream text-deep-forest font-label text-label tracking-[0.2em] uppercase hover:bg-sage-wash transition-all active:scale-95"
-      >
-        {{ locale.t.events.cta }}
-      </router-link>
+      <Button as-child variant="light" size="lg">
+        <router-link to="/contact">{{ locale.t.events.cta }}</router-link>
+      </Button>
     </section>
   </main>
 </template>
 
 <script setup>
+import Button from '@/components/ui/button/Button.vue'
 import { useLocaleStore } from '../stores/locale'
 import PackageCard from '../components/PackageCard.vue'
 
