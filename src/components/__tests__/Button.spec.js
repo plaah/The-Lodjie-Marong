@@ -1,5 +1,7 @@
 import { describe, it, expect } from 'vitest'
+import { mount } from '@vue/test-utils'
 import { buttonVariants } from '@/components/ui/button/index.js'
+import Button from '@/components/ui/button/Button.vue'
 
 describe('buttonVariants Lodjie variants', () => {
   it('produces the brand variant classes', () => {
@@ -25,5 +27,23 @@ describe('buttonVariants Lodjie variants', () => {
 
   it('supports the sm size used by the navbar', () => {
     expect(buttonVariants({ variant: 'brand', size: 'sm' })).toContain('px-6')
+  })
+})
+
+describe('Button rendered classes (cn() end-to-end)', () => {
+  const cases = [
+    ['brand', 'text-cream'],
+    ['outline', 'text-deep-forest'],
+    ['light', 'text-deep-forest'],
+    ['hero', 'text-sage-wash'],
+  ]
+
+  it.each(cases)('renders %s with its CTA color and custom font size', (variant, color) => {
+    const wrapper = mount(Button, { props: { variant } })
+    const classes = wrapper.classes()
+    expect(classes).toContain(color)
+    expect(classes).toContain('text-label')
+    expect(classes).not.toContain('text-sm')
+    wrapper.unmount()
   })
 })
