@@ -11,19 +11,22 @@ export const buttonVariants = cva(
         destructive:
           "bg-destructive text-destructive-foreground hover:bg-destructive/90",
         outline:
-          "border border-input bg-background hover:bg-accent hover:text-accent-foreground",
+          "border-2 border-deep-forest text-deep-forest bg-transparent font-label text-label tracking-[0.2em] uppercase hover:bg-deep-forest hover:text-cream transition-all active:scale-95",
         secondary:
           "bg-secondary text-secondary-foreground hover:bg-secondary/80",
         ghost: "hover:bg-accent hover:text-accent-foreground",
         link: "text-primary underline-offset-4 hover:underline",
+        brand:
+          "bg-deep-forest text-cream font-label text-label tracking-[0.2em] uppercase hover:bg-opacity-90 transition-all active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed",
+        light:
+          "bg-cream text-deep-forest font-label text-label tracking-[0.2em] uppercase hover:bg-sage-wash transition-all active:scale-95",
+        hero:
+          "border border-sage-wash text-sage-wash bg-transparent font-label text-label tracking-[0.2em] uppercase hover:bg-sage-wash hover:text-deep-forest transition-all active:scale-95",
       },
       size: {
-        default: "h-10 px-4 py-2",
-        sm: "h-9 rounded-md px-3",
-        lg: "h-11 rounded-md px-8",
-        icon: "h-10 w-10",
-        "icon-sm": "size-9",
-        "icon-lg": "size-11",
+        sm: "px-6 py-2 text-[10px]",
+        default: "px-10 py-4",
+        lg: "px-12 py-5",
       },
     },
     defaultVariants: { variant: "default", size: "default" },
