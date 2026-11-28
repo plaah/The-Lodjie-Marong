@@ -2,7 +2,12 @@
   <main class="pt-20">
     <section class="py-section px-margin-x-mobile md:px-margin-x max-w-container mx-auto">
       <div class="grid md:grid-cols-12 gap-8 items-center">
-        <div class="md:col-span-5 reveal">
+        <div 
+          v-motion
+          :initial="{ opacity: 0, x: -40 }"
+          :visibleOnce="{ opacity: 1, x: 0, transition: { duration: 800 } }"
+          class="md:col-span-5"
+        >
           <span class="font-label text-label text-warm-stone mb-4 block uppercase">{{ locale.t.about.subtitle }}</span>
           <h2 class="font-headline text-headline text-deep-forest mb-8 italic">{{ locale.t.about.title }}</h2>
           <p class="text-body-lg text-on-surface-variant leading-relaxed mb-6 font-light">
@@ -12,12 +17,17 @@
             "{{ locale.t.about.quote }}"
           </p>
         </div>
-        <div class="md:col-span-6 md:col-start-7 relative reveal delay-200">
-          <div class="aspect-[4/5] bg-sage-wash overflow-hidden">
+        <div 
+          v-motion
+          :initial="{ opacity: 0, x: 40 }"
+          :visibleOnce="{ opacity: 1, x: 0, transition: { duration: 800, delay: 200 } }"
+          class="md:col-span-6 md:col-start-7 relative"
+        >
+          <div class="aspect-[4/5] bg-sage-wash overflow-hidden border border-warm-stone/20 shadow-xl">
             <img
               src="/images/hero.jpeg"
               alt="The Lodjie Marong heritage hall"
-              class="w-full h-full object-cover"
+              class="w-full h-full object-cover hover:scale-105 transition-transform duration-1000"
               loading="lazy"
             />
           </div>
@@ -26,14 +36,24 @@
     </section>
 
     <section class="py-section bg-sage-wash px-margin-x-mobile md:px-margin-x max-w-container mx-auto">
-      <h2 class="font-headline text-headline text-deep-forest mb-12 text-center reveal">{{ locale.t.about.facilitiesTitle }}</h2>
+      <h2 
+        v-motion
+        :initial="{ opacity: 0, y: 30 }"
+        :visibleOnce="{ opacity: 1, y: 0, transition: { duration: 600 } }"
+        class="font-headline text-headline text-deep-forest mb-12 text-center"
+      >
+        {{ locale.t.about.facilitiesTitle }}
+      </h2>
       <div class="grid md:grid-cols-3 gap-8">
         <div
-          v-for="(facility, key) in locale.t.about.facilities"
+          v-for="(facility, key, index) in locale.t.about.facilities"
           :key="key"
-          class="bg-cream p-8 reveal"
+          v-motion
+          :initial="{ opacity: 0, y: 40 }"
+          :visibleOnce="{ opacity: 1, y: 0, transition: { duration: 600, delay: index * 150 } }"
+          class="bg-cream p-8 border border-warm-stone/10 shadow-sm hover:shadow-md transition-shadow"
         >
-          <h3 class="font-headline text-xl text-deep-forest mb-3">{{ facility.title }}</h3>
+          <h3 class="font-headline text-xl text-deep-forest mb-3 italic">{{ facility.title }}</h3>
           <p class="text-body text-on-surface-variant font-light">{{ facility.description }}</p>
         </div>
       </div>
@@ -41,7 +61,12 @@
 
     <section class="py-section px-margin-x-mobile md:px-margin-x max-w-container mx-auto">
       <div class="grid md:grid-cols-12 gap-8 items-center">
-        <div class="md:col-span-4 reveal">
+        <div 
+          v-motion
+          :initial="{ opacity: 0, x: -30 }"
+          :visibleOnce="{ opacity: 1, x: 0, transition: { duration: 600 } }"
+          class="md:col-span-4"
+        >
           <h2 class="font-headline text-headline text-deep-forest mb-8">{{ locale.t.about.locationTitle }}</h2>
           <p class="text-body text-on-surface-variant font-light mb-8">{{ locale.t.about.locationAddress }}</p>
           <div class="space-y-4">
@@ -66,7 +91,12 @@
             </div>
           </div>
         </div>
-        <div class="md:col-span-8 h-[400px] bg-sage-wash reveal delay-200 overflow-hidden relative rounded-lg shadow-lg">
+        <div 
+          v-motion
+          :initial="{ opacity: 0, scale: 0.95 }"
+          :visibleOnce="{ opacity: 1, scale: 1, transition: { duration: 800, delay: 200 } }"
+          class="md:col-span-8 h-[400px] bg-sage-wash overflow-hidden relative rounded-lg shadow-lg border border-warm-stone/20"
+        >
           <iframe
             src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3956.7795320435102!2d109.95482360000001!3d-7.3785882!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e7a9fcff731d669%3A0xd61785579ddbe424!2sThe%20Lodjie%20Marong!5e0!3m2!1sen!2smy!4v1779478991208!5m2!1sen!2smy"
             width="100%"
@@ -85,8 +115,6 @@
 
 <script setup>
 import { useLocaleStore } from '../stores/locale'
-import { useScrollReveal } from '../composables/useScrollReveal'
 
 const locale = useLocaleStore()
-useScrollReveal()
 </script>

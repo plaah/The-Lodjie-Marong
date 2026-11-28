@@ -1,16 +1,30 @@
 <template>
   <main class="pt-20">
-    <section class="py-section px-margin-x-mobile md:px-margin-x max-w-container mx-auto">
-      <div class="text-center mb-16 reveal">
+    <section class="py-section px-margin-x-mobile md:px-margin-x max-w-container mx-auto overflow-hidden">
+      <div 
+        v-motion
+        :initial="{ opacity: 0, y: -20 }"
+        :visibleOnce="{ opacity: 1, y: 0, transition: { duration: 600 } }"
+        class="text-center mb-16"
+      >
         <h2 class="font-headline text-headline text-deep-forest mb-12 italic">{{ locale.t.contact.title }}</h2>
       </div>
 
       <div class="grid md:grid-cols-2 gap-12">
-        <div class="reveal">
+        <div 
+          v-motion
+          :initial="{ opacity: 0, x: -50 }"
+          :visibleOnce="{ opacity: 1, x: 0, transition: { duration: 800 } }"
+        >
           <ContactForm />
         </div>
 
-        <div class="space-y-10 reveal delay-200">
+        <div 
+          v-motion
+          :initial="{ opacity: 0, x: 50 }"
+          :visibleOnce="{ opacity: 1, x: 0, transition: { duration: 800, delay: 200 } }"
+          class="space-y-10"
+        >
           <WhatsAppButton
             :label="locale.t.contact.whatsapp"
             phone="6282223115231"
@@ -57,10 +71,8 @@
 
 <script setup>
 import { useLocaleStore } from '../stores/locale'
-import { useScrollReveal } from '../composables/useScrollReveal'
 import ContactForm from '../components/ContactForm.vue'
 import WhatsAppButton from '../components/WhatsAppButton.vue'
 
 const locale = useLocaleStore()
-useScrollReveal()
 </script>

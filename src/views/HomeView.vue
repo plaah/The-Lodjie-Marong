@@ -13,30 +13,31 @@
       :items="galleryItems"
     />
 
-    <section class="py-section px-margin-x-mobile md:px-margin-x max-w-container mx-auto text-center reveal">
+    <section 
+      v-motion
+      :initial="{ opacity: 0, y: 40 }"
+      :visibleOnce="{ opacity: 1, y: 0, transition: { duration: 1000, ease: 'easeOut' } }"
+      class="py-section px-margin-x-mobile md:px-margin-x max-w-container mx-auto text-center min-h-screen snap-start flex flex-col justify-center items-center"
+    >
       <h2 class="font-headline text-headline text-deep-forest mb-6">{{ locale.t.home.valueTitle }}</h2>
       <p class="text-body-lg text-on-surface-variant max-w-2xl mx-auto mb-10 font-light">
         {{ locale.t.home.valueDescription }}
       </p>
-      <router-link
-        to="/about"
-        class="inline-block px-10 py-4 border-2 border-deep-forest text-deep-forest font-label text-label tracking-[0.2em] uppercase hover:bg-deep-forest hover:text-cream transition-all"
-      >
-        {{ locale.t.home.valueCta }}
-      </router-link>
+      <Button as-child variant="outline">
+        <router-link to="/about">{{ locale.t.home.valueCta }}</router-link>
+      </Button>
     </section>
   </main>
 </template>
 
 <script setup>
+import Button from '@/components/ui/button/Button.vue'
 import { computed } from 'vue'
 import { useLocaleStore } from '../stores/locale'
-import { useScrollReveal } from '../composables/useScrollReveal'
 import HeroSection from '../components/HeroSection.vue'
 import GallerySection from '../components/GallerySection.vue'
 
 const locale = useLocaleStore()
-useScrollReveal()
 
 const galleryItems = computed(() => [
   { image: '/images/wa-1.jpeg', alt: locale.t.home.galleryItems.garden, label: locale.t.home.galleryItems.garden },

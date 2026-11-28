@@ -160,7 +160,7 @@ export default defineConfig(({ command }) => ({
   ].filter(Boolean),
   resolve: {
     alias: {
-      '@': '/src'
+      '@': join(__dirname, 'src')
     }
   }
 }))

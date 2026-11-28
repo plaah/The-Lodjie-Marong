@@ -1,91 +1,105 @@
 <template>
   <form @submit.prevent="handleSubmit" class="space-y-6" novalidate>
     <div>
-      <label :for="nameId" class="block text-label text-deep-forest uppercase tracking-widest mb-2">
+      <Label :for="nameId" class="text-label text-deep-forest uppercase tracking-widest mb-2">
         {{ locale.t.contact.form.name }} <span class="text-red-500">*</span>
-      </label>
-      <input
+      </Label>
+      <Input
         :id="nameId"
         v-model="form.name"
         type="text"
         required
-        :class="['w-full px-4 py-3 border bg-cream font-body', errors.name ? 'border-red-500' : 'border-warm-stone/30 focus:border-deep-forest']"
+        :aria-invalid="errors.name ? 'true' : 'false'"
+        :aria-describedby="errors.name ? `${nameId}-error` : undefined"
+        class="w-full px-4 py-3 border bg-sage-wash text-deep-forest font-body outline-none transition-all"
+        :class="errors.name ? 'border-red-500 shadow-[0_0_0_2px_rgba(239,68,68,0.2)]' : 'border-warm-stone/20 focus:border-deep-forest focus:shadow-[0_0_0_2px_rgba(42,59,44,0.1)]'"
         @blur="validateField('name')"
       />
-      <p v-if="errors.name" class="mt-1 text-sm text-red-500">{{ errors.name }}</p>
+      <p v-if="errors.name" :id="`${nameId}-error`" class="mt-1 text-sm text-red-500">{{ errors.name }}</p>
     </div>
 
     <div>
-      <label :for="emailId" class="block text-label text-deep-forest uppercase tracking-widest mb-2">
+      <Label :for="emailId" class="text-label text-deep-forest uppercase tracking-widest mb-2">
         {{ locale.t.contact.form.email }} <span class="text-red-500">*</span>
-      </label>
-      <input
+      </Label>
+      <Input
         :id="emailId"
         v-model="form.email"
         type="email"
         required
-        :class="['w-full px-4 py-3 border bg-cream font-body', errors.email ? 'border-red-500' : 'border-warm-stone/30 focus:border-deep-forest']"
+        :aria-invalid="errors.email ? 'true' : 'false'"
+        :aria-describedby="errors.email ? `${emailId}-error` : undefined"
+        class="w-full px-4 py-3 border bg-sage-wash text-deep-forest font-body outline-none transition-all"
+        :class="errors.email ? 'border-red-500 shadow-[0_0_0_2px_rgba(239,68,68,0.2)]' : 'border-warm-stone/20 focus:border-deep-forest focus:shadow-[0_0_0_2px_rgba(42,59,44,0.1)]'"
         @blur="validateField('email')"
       />
-      <p v-if="errors.email" class="mt-1 text-sm text-red-500">{{ errors.email }}</p>
+      <p v-if="errors.email" :id="`${emailId}-error`" class="mt-1 text-sm text-red-500">{{ errors.email }}</p>
     </div>
 
     <div>
-      <label :for="phoneId" class="block text-label text-deep-forest uppercase tracking-widest mb-2">
+      <Label :for="phoneId" class="text-label text-deep-forest uppercase tracking-widest mb-2">
         {{ locale.t.contact.form.phone }} <span class="text-red-500">*</span>
-      </label>
-      <input
+      </Label>
+      <Input
         :id="phoneId"
         v-model="form.phone"
         type="tel"
         required
-        :class="['w-full px-4 py-3 border bg-cream font-body', errors.phone ? 'border-red-500' : 'border-warm-stone/30 focus:border-deep-forest']"
+        :aria-invalid="errors.phone ? 'true' : 'false'"
+        :aria-describedby="errors.phone ? `${phoneId}-error` : undefined"
+        class="w-full px-4 py-3 border bg-sage-wash text-deep-forest font-body outline-none transition-all"
+        :class="errors.phone ? 'border-red-500 shadow-[0_0_0_2px_rgba(239,68,68,0.2)]' : 'border-warm-stone/20 focus:border-deep-forest focus:shadow-[0_0_0_2px_rgba(42,59,44,0.1)]'"
         @blur="validateField('phone')"
       />
-      <p v-if="errors.phone" class="mt-1 text-sm text-red-500">{{ errors.phone }}</p>
+      <p v-if="errors.phone" :id="`${phoneId}-error`" class="mt-1 text-sm text-red-500">{{ errors.phone }}</p>
     </div>
 
     <div>
-      <label :for="dateId" class="block text-label text-deep-forest uppercase tracking-widest mb-2">
+      <Label :for="dateId" class="text-label text-deep-forest uppercase tracking-widest mb-2">
         {{ locale.t.contact.form.date }}
-      </label>
-      <input
+      </Label>
+      <Input
         :id="dateId"
         v-model="form.date"
         type="date"
-        class="w-full px-4 py-3 border border-warm-stone/30 bg-cream font-body focus:border-deep-forest"
+        class="w-full px-4 py-3 border border-warm-stone/20 bg-sage-wash text-deep-forest font-body outline-none transition-all focus:border-deep-forest focus:shadow-[0_0_0_2px_rgba(42,59,44,0.1)]"
       />
     </div>
 
     <div>
-      <label :for="messageId" class="block text-label text-deep-forest uppercase tracking-widest mb-2">
+      <Label :for="messageId" class="text-label text-deep-forest uppercase tracking-widest mb-2">
         {{ locale.t.contact.form.message }}
-      </label>
-      <textarea
+      </Label>
+      <Textarea
         :id="messageId"
         v-model="form.message"
         rows="5"
-        class="w-full px-4 py-3 border border-warm-stone/30 bg-cream font-body focus:border-deep-forest resize-vertical"
-      ></textarea>
+        class="w-full px-4 py-3 border border-warm-stone/20 bg-sage-wash text-deep-forest font-body outline-none transition-all focus:border-deep-forest focus:shadow-[0_0_0_2px_rgba(42,59,44,0.1)] resize-vertical"
+      ></Textarea>
     </div>
 
-    <div v-if="submitStatus" :class="['p-4 text-center font-body', submitStatus === 'success' ? 'bg-green-100 text-green-800' : 'bg-red-100 text-red-800']">
+    <div v-if="submitStatus" :class="['p-4 text-center font-body', submitStatus === 'success' ? 'bg-sage-wash text-deep-forest border border-deep-forest/30' : 'bg-red-50 text-red-800 border border-red-200']">
       {{ submitStatus === 'success' ? locale.t.contact.form.success : locale.t.contact.form.error }}
     </div>
 
-    <button
+    <Button
       type="submit"
       :disabled="isSubmitting"
-      class="w-full px-10 py-4 bg-deep-forest text-cream font-label text-label tracking-[0.2em] uppercase hover:bg-opacity-90 transition-all active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed"
+      variant="brand"
+      class="w-full"
     >
       {{ isSubmitting ? locale.t.contact.form.submitting : locale.t.contact.form.submit }}
-    </button>
+    </Button>
   </form>
 </template>
 
 <script setup>
 import { ref, reactive } from 'vue'
 import { useLocaleStore } from '../stores/locale'
+import Input from '@/components/ui/input/Input.vue'
+import Label from '@/components/ui/label/Label.vue'
+import Textarea from '@/components/ui/textarea/Textarea.vue'
+import Button from '@/components/ui/button/Button.vue'
 
 const locale = useLocaleStore()
 const nameId = `name-${Math.random().toString(36).slice(2)}`

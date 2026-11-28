@@ -1,5 +1,5 @@
 <template>
-  <footer class="bg-deep-forest w-full py-20 px-margin-x-mobile md:px-margin-x text-cream">
+  <footer class="bg-deep-forest w-full py-20 px-margin-x-mobile md:px-margin-x text-cream snap-start">
     <div class="flex flex-col items-center text-center max-w-container mx-auto">
       <img
         src="/images/logo.png"
